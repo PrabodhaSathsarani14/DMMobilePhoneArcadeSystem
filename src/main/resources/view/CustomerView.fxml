@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dmmobilephonearcadesystem.controller.CustomerController">
+   <top>
+      <HBox maxHeight="70.0" maxWidth="1.7976931348623157E308" minHeight="70.0" minWidth="0.0" prefHeight="70.0" style="-fx-background-color: #0B3D78;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="CUSTOMER MANAGEMENT" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="350.0" top="10.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="305.0" prefWidth="896.0" spacing="15.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox prefHeight="302.0" prefWidth="784.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <HBox prefHeight="51.0" prefWidth="352.0" style="-fx-background-color: #0B3D78; -fx-background-radius: 8;">
+                           <children>
+                              <Label text="Customer Details" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="10.0" top="10.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="211.0" prefWidth="608.0" VBox.vgrow="ALWAYS">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="229.5999755859375" minWidth="10.0" prefWidth="118.39998779296874" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="355.19999999999993" minWidth="10.0" prefWidth="354.4000122070312" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Customer ID" />
+                              <TextField fx:id="txtCustomerId" promptText="Enter Customer ID" GridPane.columnIndex="1" />
+                              <Label text="Customer Name" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtName" promptText="Enter Customer Name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Customer Type" GridPane.rowIndex="2" />
+                              <ComboBox fx:id="cmbCustomerType" prefHeight="26.0" prefWidth="668.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Phone Number" GridPane.rowIndex="3" />
+                              <TextField fx:id="txtPhone" promptText="Enter Phone Number" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label text="Email" GridPane.rowIndex="4" />
+                              <TextField fx:id="txtEmail" promptText="Enter Customer Email" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label text="Address" GridPane.rowIndex="5" />
+                              <TextArea fx:id="txtAddress" prefHeight="50.0" prefWidth="236.0" promptText="Enter Custoer Address" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                           </children>
+                        </GridPane>
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="294.0" prefWidth="514.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAddOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #28A745; -fx-background-radius: 8; -fx-cursor: hand;" text="Add Customer" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnUpdate" mnemonicParsing="false" onAction="#btnUpdateOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #007BFF; -fx-background-radius: 8; -fx-cursor: hand;" text="Update Customer" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#btnDeleteOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #DC3545; -fx-background-radius: 8; -fx-cursor: hand;" text="Delete Customer" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnSearch" mnemonicParsing="false" onAction="#btnSearchOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #6F42C1; -fx-background-radius: 8; -fx-cursor: hand;" text="Search Customer" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnView" mnemonicParsing="false" onAction="#btnViewOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #343A80; -fx-background-radius: 8; -fx-cursor: hand;" text="View Customer" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnClear" mnemonicParsing="false" onAction="#btnClearOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #6C757D; -fx-background-radius: 8; -fx-cursor: hand;" text="Clear" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="60.0" right="20.0" top="50.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="247.0" prefWidth="896.0" spacing="15.0" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="35.0" prefWidth="666.0" style="-fx-background-color: #0B3D78; -fx-background-radius: 8;">
+                     <children>
+                        <Label text="Customer List" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets left="10.0" top="5.0" />
+                           </HBox.margin>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblCustomer" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="726.0" prefWidth="856.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colCustomerId" prefWidth="75.0" text="Customer ID" />
+                      <TableColumn fx:id="colName" prefWidth="107.20001220703125" text="Customer Name " />
+                        <TableColumn fx:id="colCustomerType" prefWidth="112.80000305175781" text="Customer Type " />
+                        <TableColumn fx:id="colPhone" prefWidth="127.20001220703125" text="Phone Number" />
+                        <TableColumn fx:id="colEmail" prefWidth="196.79998779296875" text="Email" />
+                        <TableColumn fx:id="colAddress" prefWidth="239.99993896484375" text="Address" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

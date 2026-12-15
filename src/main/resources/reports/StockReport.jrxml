@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="StockReport" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="782" leftMargin="30" rightMargin="30" topMargin="25" bottomMargin="25" uuid="11111111-1111-4111-8111-111111111111">
+  <property name="com.jaspersoft.studio.data.defaultdataadapter" value=""/>
+  <queryString language="SQL"><![CDATA[SELECT st.stock_id, p.product_name, p.brand, p.model, st.quantity
+FROM Stock st
+LEFT JOIN Product p ON p.product_id = st.product_id
+ORDER BY p.product_name]]></queryString>
+  <field name="stock_id" class="java.lang.Integer"/>
+  <field name="product_name" class="java.lang.String"/>
+  <field name="brand" class="java.lang.String"/>
+  <field name="model" class="java.lang.String"/>
+  <field name="quantity" class="java.lang.Integer"/>
+  <title><band height="48">
+    <staticText><reportElement x="0" y="0" width="782" height="28"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="19" isBold="true"/></textElement><text><![CDATA[DM MOBILE PHONE ARCADE & DISTRIBUTOR]]></text></staticText>
+    <staticText><reportElement x="0" y="29" width="782" height="18"/><textElement textAlignment="Center"><font size="13" isBold="true"/></textElement><text><![CDATA[STOCK REPORT]]></text></staticText>
+  </band></title>
+  <columnHeader><band height="27">
+    <staticText><reportElement mode="Opaque" x="0" y="0" width="65" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Stock Id]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="65" y="0" width="250" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Product Name]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="315" y="0" width="130" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Brand]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="445" y="0" width="170" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Model]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="615" y="0" width="167" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Quantity]]></text></staticText>
+  </band></columnHeader>
+  <detail><band height="24">
+    <textField isStretchWithOverflow="true"><reportElement x="0" y="0" width="65" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{stock_id} == null ? "" : String.valueOf($F{stock_id})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="65" y="0" width="250" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{product_name} == null ? "" : String.valueOf($F{product_name})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="315" y="0" width="130" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{brand} == null ? "" : String.valueOf($F{brand})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="445" y="0" width="170" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{model} == null ? "" : String.valueOf($F{model})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true" pattern="#,##0.00"><reportElement x="615" y="0" width="167" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{quantity} == null ? "" : String.valueOf($F{quantity})]]></textFieldExpression></textField>
+  </band></detail>
+  <pageFooter><band height="20"><textField><reportElement x="650" y="0" width="132" height="18"/><textElement textAlignment="Right"><font size="8"/></textElement><textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression></textField></band></pageFooter>
+</jasperReport>

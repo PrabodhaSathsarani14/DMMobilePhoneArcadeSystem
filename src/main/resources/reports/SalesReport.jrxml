@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="SalesReport" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="782" leftMargin="30" rightMargin="30" topMargin="25" bottomMargin="25" uuid="11111111-1111-4111-8111-111111111111">
+  <property name="com.jaspersoft.studio.data.defaultdataadapter" value=""/>
+  <queryString language="SQL"><![CDATA[SELECT s.order_id,
+       COALESCE(c.name, 'Walk-in Customer') AS customer_name,
+       COALESCE(u.full_name, '') AS cashier_name,
+       s.order_date,
+       s.sale_type,
+       COALESCE(GROUP_CONCAT(DISTINCT p.product_name ORDER BY p.product_name SEPARATOR ', '), '') AS products,
+       s.net_amount,
+       s.discount_amount
+FROM Sale s
+LEFT JOIN Customer c ON c.customer_id = s.customer_id
+LEFT JOIN User u ON u.user_id = s.user_id
+LEFT JOIN SaleItem si ON si.order_id = s.order_id
+LEFT JOIN Stock st ON st.stock_id = si.stock_id
+LEFT JOIN Product p ON p.product_id = st.product_id
+GROUP BY s.order_id, c.name, u.full_name, s.order_date, s.sale_type, s.net_amount, s.discount_amount
+ORDER BY s.order_date DESC]]></queryString>
+  <field name="order_id" class="java.lang.Integer"/>
+  <field name="customer_name" class="java.lang.String"/>
+  <field name="cashier_name" class="java.lang.String"/>
+  <field name="order_date" class="java.sql.Timestamp"/>
+  <field name="sale_type" class="java.lang.String"/>
+  <field name="products" class="java.lang.String"/>
+  <field name="net_amount" class="java.math.BigDecimal"/>
+  <field name="discount_amount" class="java.math.BigDecimal"/>
+  <title><band height="48">
+    <staticText><reportElement x="0" y="0" width="782" height="28"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="19" isBold="true"/></textElement><text><![CDATA[DM MOBILE PHONE ARCADE & DISTRIBUTOR]]></text></staticText>
+    <staticText><reportElement x="0" y="29" width="782" height="18"/><textElement textAlignment="Center"><font size="13" isBold="true"/></textElement><text><![CDATA[SALES REPORT]]></text></staticText>
+  </band></title>
+  <columnHeader><band height="27">
+    <staticText><reportElement mode="Opaque" x="0" y="0" width="48" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Order Id]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="48" y="0" width="105" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Customer Name]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="153" y="0" width="95" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Cashier Name]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="248" y="0" width="88" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Order Date]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="336" y="0" width="55" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Sale Type]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="391" y="0" width="170" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Products]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="561" y="0" width="90" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Net Amount]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="651" y="0" width="90" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Discount Amount]]></text></staticText>
+  </band></columnHeader>
+  <detail><band height="24">
+    <textField isStretchWithOverflow="true"><reportElement x="0" y="0" width="48" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{order_id} == null ? "" : String.valueOf($F{order_id})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="48" y="0" width="105" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{customer_name} == null ? "" : String.valueOf($F{customer_name})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="153" y="0" width="95" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{cashier_name} == null ? "" : String.valueOf($F{cashier_name})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="248" y="0" width="88" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{order_date} == null ? "" : String.valueOf($F{order_date})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="336" y="0" width="55" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{sale_type} == null ? "" : String.valueOf($F{sale_type})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="391" y="0" width="170" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{products} == null ? "" : String.valueOf($F{products})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true" pattern="#,##0.00"><reportElement x="561" y="0" width="90" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{net_amount} == null ? "" : String.valueOf($F{net_amount})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true" pattern="#,##0.00"><reportElement x="651" y="0" width="90" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{discount_amount} == null ? "" : String.valueOf($F{discount_amount})]]></textFieldExpression></textField>
+  </band></detail>
+  <pageFooter><band height="20"><textField><reportElement x="650" y="0" width="132" height="18"/><textElement textAlignment="Right"><font size="8"/></textElement><textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression></textField></band></pageFooter>
+</jasperReport>

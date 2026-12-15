@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="800.0" prefWidth="1400.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dmmobilephonearcadesystem.controller.DashboardController">
+   <left>
+      <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="262.0" minHeight="0.0" minWidth="262.0" prefHeight="800.0" prefWidth="262.0" style="-fx-background-color: darkblue;" BorderPane.alignment="TOP_CENTER">
+         <children>
+            <ImageView fitHeight="232.0" fitWidth="215.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/DM%20Mobile%20Phone%20Arcade%20Logo.png" />
+               </image>
+            </ImageView>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnDashboardOnAction" prefHeight="34.0" prefWidth="240.0" text="Dashboard">
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/home.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="4.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnProductOnAction" prefHeight="34.0" prefWidth="240.0" text="Product">
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/inventry.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="4.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnCategoryOnAction" prefHeight="34.0" prefWidth="240.0" text="Category">
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/group.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="4.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnSuppliersOnAction" prefHeight="34.0" prefWidth="240.0" text="Suppliers">
+               <VBox.margin>
+                  <Insets bottom="4.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/delivery.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnCustomersOnAction" prefHeight="34.0" prefWidth="240.0" text="Customers">
+               <VBox.margin>
+                  <Insets bottom="4.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/group.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnStockOnAction" prefHeight="34.0" prefWidth="240.0" text="Stock">
+               <VBox.margin>
+                  <Insets bottom="4.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/databs.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnSalesOnAction" prefHeight="34.0" prefWidth="240.0" text="Sales">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sales.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnPurchaseOrdersOnAction" prefHeight="34.0" prefWidth="240.0" text="Purchase Orders">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="17.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/note.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnWarrantiesOnAction" prefHeight="34.0" prefWidth="240.0" text="Warranties">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/warranty.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnDeliveriesOnAction" prefHeight="34.0" prefWidth="240.0" text="Diliveries">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/shipping.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnSIMReloadsOnAction" prefHeight="34.0" prefWidth="240.0" text="SIM &amp; Reloads">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sim.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnUsersOnAction" prefHeight="34.0" prefWidth="240.0" text="Users">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/person.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#btnRoleOnAction" prefHeight="34.0" prefWidth="240.0" text="Role">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/category.png" />
+                     </image></ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnReportOnAction" prefHeight="34.0" prefWidth="240.0" text="Report">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/chart.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" graphicTextGap="10.0" mnemonicParsing="false" onAction="#btnSettingOnAction" prefHeight="34.0" prefWidth="240.0" text="Settings">
+               <graphic>
+                  <ImageView fitHeight="19.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/settings.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="2.0" right="2.0" top="2.0" />
+               </VBox.margin>
+            </Button>
+         </children></VBox>
+   </left>
+   <center>
+      <StackPane fx:id="contentArea" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0">
+               <children>
+                  <HBox maxHeight="72.0" maxWidth="1.7976931348623157E308" minHeight="55.0" minWidth="0.0" prefHeight="72.0" prefWidth="1138.0" style="-fx-background-color: linear-gradient(to right, #073B82, #0875E8); -fx-padding: 10;">
+                     <children>
+                        <HBox prefHeight="43.0" prefWidth="39.0">
+                           <children>
+                              <ImageView fitHeight="45.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/dashbord%20w.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </ImageView>
+                           </children>
+                        </HBox>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Dashboard" wrappingWidth="223.953125">
+                           <font>
+                              <Font name="System Bold" size="31.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="30.0" />
+                           </HBox.margin>
+                        </Text>
+                        <Label prefHeight="48.0" prefWidth="269.0" text="Welcome Back, Admin!" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="22.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets left="10.0" right="30.0" />
+                           </HBox.margin>
+                        </Label>
+                        <ImageView fitHeight="46.0" fitWidth="39.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/person%202.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets left="30.0" right="20.0" />
+                           </HBox.margin>
+                        </ImageView>
+                     </children>
+                  </HBox>
+                  <HBox maxHeight="123.0" maxWidth="1.7976931348623157E308" minHeight="123.0" minWidth="0.0" prefHeight="123.0" spacing="15.0">
+                     <children>
+                        <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="118.0" prefWidth="300.0" style="-fx-background-color: #2589EF;; -fx-background-radius: 15;; -fx-padding: 15;;">
+                           <children>
+                              <Label text="Total Products" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="2.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox prefHeight="100.0" prefWidth="200.0" />
+                              <Label alignment="CENTER" text="245" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="40.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="2.0" left="10.0" top="2.0" />
+                           </HBox.margin>
+                        </VBox>
+                        <VBox prefHeight="118.0" prefWidth="300.0" style="-fx-background-color: #16B96A;; -fx-background-radius: 15; -fx-padding: 15;">
+                           <children>
+                              <Label text="Total Sale" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </Label>
+                              <Label text="590" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="40.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="2.0" top="2.0" />
+                           </HBox.margin>
+                        </VBox>
+                        <VBox prefHeight="118.0" prefWidth="300.0" style="-fx-background-color: #9747E8; -fx-background-radius: 15; -fx-padding: 15;">
+                           <children>
+                              <Label text="Total Customers" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </Label>
+                              <Label text="300" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="40.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="2.0" top="2.0" />
+                           </HBox.margin>
+                        </VBox>
+                        <VBox prefHeight="118.0" prefWidth="300.0" style="-fx-background-color: #F3A51A;; -fx-background-radius: 15; -fx-padding: 15;">
+                           <children>
+                              <Label text="Low Stock" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label text="10" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="40.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="2.0" right="10.0" top="2.0" />
+                           </HBox.margin>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox maxHeight="313.0" maxWidth="1.7976931348623157E308" minHeight="242.0" minWidth="0.0" prefHeight="257.0" prefWidth="1130.0" spacing="15.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox maxHeight="311.0" maxWidth="1.7976931348623157E308" minHeight="246.0" minWidth="0.0" prefHeight="302.0" prefWidth="965.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 15;">
+                           <children>
+                              <Label text="Sales Oveview" textFill="#173b70">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <BarChart fx:id="chartMonthlySales" legendVisible="false" prefHeight="270.0" prefWidth="501.0" title="Monthly Sales">
+                                <xAxis>
+                                  <CategoryAxis side="BOTTOM" />
+                                </xAxis>
+                                <yAxis>
+                                  <NumberAxis side="LEFT" />
+                                </yAxis>
+                              </BarChart>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="2.0" left="10.0" top="10.0" />
+                           </HBox.margin>
+                        </VBox>
+                        <VBox maxHeight="313.0" maxWidth="1.7976931348623157E308" minHeight="246.0" minWidth="0.0" prefHeight="302.0" prefWidth="390.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 15;">
+                           <children>
+                              <Label text="Recent Activities">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label text="New Product Added">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label text="New Sale Completed">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label text="Stock Updated">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label text="New Customer Added">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="2.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="279.0" minWidth="0.0" prefHeight="290.0" prefWidth="1138.0">
+                     <children>
+                        <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="261.0" minWidth="0.0" prefHeight="261.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Label prefHeight="28.0" prefWidth="211.0" text="Low Stock Details " textFill="#173b70">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="5.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <TableView fx:id="tblLowStock" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" style="-fx-background-color: white; -fx-border-color: #DCE5F1;; -fx-border-radius: 10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="colProductId" prefWidth="193.59996938705444" text="Product ID" />
+                                  <TableColumn fx:id="colProductName" prefWidth="142.4000244140625" text="Product Name" />
+                                    <TableColumn fx:id="colStockQuantity" prefWidth="100.79998779296875" text="Stock Quantity" />
+                                    <TableColumn fx:id="colStatus" prefWidth="92.0" text="Status" />
+                                </columns>
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                                 <HBox.margin>
+                                    <Insets bottom="5.0" right="10.0" top="5.0" />
+                                 </HBox.margin>
+                              </TableView>
+                           </children>
+                        </HBox>
+                        <Label maxHeight="18.0" maxWidth="1.7976931348623157E308" minHeight="18.0" minWidth="0.0" prefHeight="18.0" text="DM MOBILE PHONE ARCADE &amp; Distributor Management System">
+                           <VBox.margin>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dmmobilephonearcadesystem.controller.UserController">
+   <top>
+      <HBox maxHeight="70.0" maxWidth="1.7976931348623157E308" minHeight="70.0" minWidth="0.0" prefHeight="70.0" style="-fx-background-color: #0B3D78;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="USER MANAGEMENT" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="350.0" top="10.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <HBox prefHeight="308.0" prefWidth="896.0" spacing="15.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox prefHeight="308.0" prefWidth="702.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <HBox prefHeight="43.0" prefWidth="456.0" style="-fx-background-color: #0B3D78; -fx-background-radius: 8;">
+                           <children>
+                              <Label text="User Details" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="10.0" top="10.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <GridPane prefHeight="365.0" prefWidth="450.0" VBox.vgrow="ALWAYS">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="268.0" minWidth="10.0" prefWidth="202.40001220703124" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="369.59999084472656" minWidth="10.0" prefWidth="350.3999877929687" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="User ID" />
+                              <TextField fx:id="txtUserId" promptText="Enter User ID" GridPane.columnIndex="1" />
+                              <Label text="Full Name" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtFullName" promptText="Enter  Full Name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Username" GridPane.rowIndex="2" />
+                              <TextField fx:id="txtUsername" promptText="Enter UseName" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Password" GridPane.rowIndex="3" />
+                              <PasswordField fx:id="txtPassword" promptText="Enter Password" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label text="Email" GridPane.rowIndex="4" />
+                              <TextField fx:id="txtEmail" promptText="Enter Email" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label text="Role ID" GridPane.rowIndex="5" />
+                              <ComboBox fx:id="cmbRoleId" prefHeight="26.0" prefWidth="394.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                           </children>
+                        </GridPane>
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="308.0" prefWidth="397.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="btnAdd" alignment="CENTER" onDragDetected="#btnAddOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #1E8E3E; -fx-background-radius: 8; -fx-cursor: hand;" text="Add User" textAlignment="CENTER" textFill="WHITE">
+                           <padding>
+                              <Insets right="10.0" top="5.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets top="5.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnUpdate" alignment="CENTER" onDragDetected="#btnUpdateOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #1A73E8; -fx-background-radius: 8; -fx-cursor: hand;" text="Update User" textFill="WHITE">
+                           <padding>
+                              <Insets right="10.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnDelete" alignment="CENTER" onDragDetected="#btnDeleteOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #D93025; -fx-background-radius: 8; -fx-cursor: hand;" text="Delete User" textFill="WHITE">
+                           <padding>
+                              <Insets right="10.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnSearch" alignment="CENTER" onDragDetected="#btnSearchOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #6F42C1; -fx-background-radius: 8; -fx-cursor: hand;" text="Search User" textFill="WHITE">
+                           <padding>
+                              <Insets right="10.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnView" alignment="CENTER" onDragDetected="#btnViewOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #343A80; -fx-background-radius: 8; -fx-cursor: hand;" text="View  Users" textFill="WHITE">
+                           <padding>
+                              <Insets right="10.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnClear" alignment="CENTER" onDragDetected="#btnClearOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #F4A000; -fx-background-radius: 8; -fx-cursor: hand;" text="Clear" textFill="WHITE">
+                           <padding>
+                              <Insets right="10.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="60.0" right="20.0" top="50.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="247.0" prefWidth="896.0" spacing="15.0" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="33.0" prefWidth="856.0" style="-fx-background-color: #0B3D78; -fx-background-radius: 8;">
+                     <children>
+                        <Label text="User List" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblUser" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="726.0" prefWidth="856.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colUserId" prefWidth="75.0" text="User ID" />
+                      <TableColumn fx:id="colFullName" prefWidth="264.80003356933594" text="Full Name" />
+                        <TableColumn fx:id="colUsername" prefWidth="156.7999267578125" text="Username" />
+                        <TableColumn fx:id="colEmail" prefWidth="250.39996337890625" text="Email" />
+                        <TableColumn fx:id="colRoleId" prefWidth="109.60009765625" text="Role ID" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

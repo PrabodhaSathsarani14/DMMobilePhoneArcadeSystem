@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dmmobilephonearcadesystem.controller.CategoryController">
+   <top>
+      <HBox prefHeight="65.0" prefWidth="1200.0" spacing="10.0" style="-fx-background-color: #0B3D78;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="CATEGORY MANAGEMENT" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="350.0" right="10.0" />
+               </VBox.margin>
+               <HBox.margin>
+                  <Insets left="350.0" right="10.0" top="10.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" spacing="15.0" style="-fx-background-color: #F4F7FC;;" BorderPane.alignment="TOP_CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" spacing="15.0">
+               <children>
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="303.0" prefWidth="546.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <HBox maxHeight="50.0" prefHeight="32.0" prefWidth="326.0" style="-fx-background-color: #0B3D78; -fx-background-radius: 8;">
+                           <children>
+                              <Label prefHeight="26.0" prefWidth="142.0" text="Category Details" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="100.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <GridPane prefHeight="286.0" prefWidth="326.0" VBox.vgrow="ALWAYS">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="148.20001220703125" minWidth="10.0" prefWidth="115.99998779296875" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="224.8000061035156" minWidth="10.0" prefWidth="192.00001220703126" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label prefHeight="18.0" prefWidth="120.0" text="Category ID" />
+                              <TextField fx:id="txtCategoryId" promptText="Enter Category ID" GridPane.columnIndex="1" />
+                              <Label text="Category Name" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtCategoryName" promptText="Enter Category Name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Description" GridPane.rowIndex="2" />
+                              <TextArea fx:id="txtDescription" prefHeight="200.0" prefWidth="200.0" promptText="Enter Description" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
+                     </children>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="303.0" prefWidth="578.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox maxHeight="50.0" prefHeight="27.0" prefWidth="362.0" style="-fx-background-color: #0B3D78; -fx-background-radius: 8;">
+                           <children>
+                              <Label prefHeight="27.0" prefWidth="159.0" text="Category Image" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="150.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <ImageView fx:id="imgCategory" fitHeight="147.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                           <VBox.margin>
+                              <Insets left="10.0" right="10.0" top="10.0" />
+                           </VBox.margin>
+                        </ImageView>
+                        <HBox prefHeight="58.0" prefWidth="366.0">
+                           <children>
+                              <Button fx:id="btnBrowseImage" mnemonicParsing="false" onAction="#btnBrowseImageOnAction" prefHeight="35.0" prefWidth="202.0" style="-fx-background-color: #0B3D78; -fx-background-radius: 7; -fx-cursor: hand; -fx-font-weight: bold; -fx-text-fill: white;" text="Brows Image" textFill="WHITE">
+                                 <HBox.margin>
+                                    <Insets bottom="5.0" left="70.0" right="5.0" top="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnClearImage" mnemonicParsing="false" onAction="#btnClearImageOnAction" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #F4A000;; -fx-background-radius: 7; -fx-cursor: hand; -fx-font-weight: bold; -fx-text-fill: white;" text="Clear" textFill="WHITE">
+                                 <HBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </VBox>
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="295.0" prefWidth="338.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Button fx:id="btnAddCategory" mnemonicParsing="false" onAction="#btnAddCategoryOnAction" prefHeight="40.0" prefWidth="284.0" style="-fx-background-color: #1E8E3E; -fx-background-radius: 7; -fx-cursor: hand; -fx-font-weight: bold;" text="Add Category" textFill="WHITE">
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="20.0" right="10.0" top="35.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnUpdateCategory" mnemonicParsing="false" onAction="#btnUpdateCategoryOnAction" prefHeight="40.0" prefWidth="284.0" style="-fx-background-color: #1A73E8; -fx-background-radius: 7; -fx-cursor: hand; -fx-font-weight: bold;" text="Update Category" textFill="WHITE">
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="20.0" right="10.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnDeleteCategory" mnemonicParsing="false" onAction="#btnDeleteCategoryOnAction" prefHeight="40.0" prefWidth="284.0" style="-fx-background-color: #D93025; -fx-background-radius: 7; -fx-font-weight: bold; -fx-cursor: hand;" text="Delete Category" textFill="WHITE">
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="20.0" right="10.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnSearchCategory" mnemonicParsing="false" onAction="#btnSearchCategoryOnAction" prefHeight="40.0" prefWidth="284.0" style="-fx-background-color: #003B8E; -fx-background-radius: 7; -fx-font-weight: bold; -fx-cursor: hand;" text="Search Category" textFill="WHITE">
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="20.0" right="10.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="btnClearCategory" mnemonicParsing="false" onAction="#btnClearCategoryOnAction" prefHeight="40.0" prefWidth="284.0" style="-fx-background-color: #F4A000;; -fx-background-radius: 7; -fx-cursor: hand; -fx-text-fill: white; -fx-font-weight: bold;" text="Clear Category" textFill="WHITE">
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="20.0" right="10.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="246.0" minWidth="0.0" prefHeight="246.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label prefHeight="35.0" prefWidth="140.0" text="Category List" textFill="#0b3d78">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="50.0" right="10.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="System Bold" size="19.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tblCategory" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colCategoryId" prefWidth="206.39992904663086" text="Category ID" />
+                      <TableColumn fx:id="colCategoryName" prefWidth="376.80006408691406" text="Category Name" />
+                        <TableColumn fx:id="colDescription" prefWidth="577.6000366210938" text="Description" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.FlowPane?>
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.dmmobilephonearcadesystem.controller.ReportController">
+   <top>
+      <HBox maxHeight="70.0" maxWidth="1.7976931348623157E308" minHeight="70.0" minWidth="0.0" prefHeight="70.0" style="-fx-background-color: #0B3D78;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Report Management" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+               <padding>
+                  <Insets left="350.0" top="10.0" />
+               </padding>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="936.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="319.0" prefWidth="896.0" spacing="15.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox prefHeight="342.0" prefWidth="542.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <HBox prefHeight="34.0" prefWidth="321.0" style="-fx-background-color: #0B3D78;">
+                           <children>
+                              <Label text="Report Details" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets left="10.0" top="5.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <GridPane prefHeight="202.0" prefWidth="321.0" VBox.vgrow="ALWAYS">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="246.5999755859375" minWidth="10.0" prefWidth="194.59999084472656" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="312.1999969482422" minWidth="10.0" prefWidth="311.40000915527344" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Report ID" />
+                              <TextField fx:id="txtReportId" prefHeight="41.0" prefWidth="219.0" promptText="Enter Report ID" GridPane.columnIndex="1" />
+                              <Label text="Date" GridPane.rowIndex="1" />
+                              <DatePicker fx:id="dpDate" prefHeight="35.0" prefWidth="219.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="342.0" prefWidth="701.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <HBox prefHeight="41.0" prefWidth="480.0" style="-fx-background-color: #0B3D78;">
+                           <children>
+                              <Label text="Report List" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets left="10.0" top="5.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblReport" prefHeight="233.0" prefWidth="480.0" VBox.vgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="colReportId" prefWidth="162.4000244140625" text="Report ID" />
+                            <TableColumn fx:id="colDate" prefWidth="316.800048828125" text="Date" />
+                          </columns>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="200.0" prefWidth="896.0" spacing="30.0" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="118.0" prefWidth="795.0" spacing="20.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="btnAdd" alignment="CENTER" onMouseClicked="#btnAddOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #28A745; -fx-background-radius: 8; -fx-cursor: hand;" text="Add" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnUpdate" alignment="CENTER" onMouseClicked="#btnUpdateOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #007BFF; -fx-background-radius: 8; -fx-cursor: hand;" text="Update" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnDelete" alignment="CENTER" onMouseClicked="#btnDeleteOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #DC3545; -fx-background-radius: 8; -fx-cursor: hand;" text="Delete" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnSearch" alignment="CENTER" onMouseClicked="#btnSearchOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #6F42C1; -fx-background-radius: 8; -fx-cursor: hand;" text="Search" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnView" alignment="CENTER" onMouseClicked="#btnViewOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #343A80; -fx-background-radius: 8; -fx-cursor: hand;" text="View" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnClear" alignment="CENTER" onMouseClicked="#btnClearOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #6C757D; -fx-background-radius: 8; -fx-cursor: hand;" text="Clear" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="btnPrint" alignment="CENTER" onMouseClicked="#btnPrintOnAction" prefHeight="37.0" prefWidth="238.0" style="-fx-background-color: #EC4899; -fx-background-radius: 8; -fx-cursor: hand;" text="Print" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="20.0" top="30.0" />
+                     </padding>
+                  </HBox>
+               </children>
+               <FlowPane alignment="CENTER" hgap="15.0" vgap="15.0">
+    <children>
+
+        <Label alignment="CENTER"
+               onMouseClicked="#salesReportOnAction"
+               prefWidth="150.0" prefHeight="40.0"
+               style="-fx-background-color: #0B3D78; -fx-background-radius: 8; -fx-cursor: hand;"
+               text="Sales Report" textFill="WHITE"/>
+
+        <Label alignment="CENTER"
+               onMouseClicked="#stockReportOnAction"
+               prefWidth="150.0" prefHeight="40.0"
+               style="-fx-background-color: #198754; -fx-background-radius: 8; -fx-cursor: hand;"
+               text="Stock Report" textFill="WHITE"/>
+
+        <Label alignment="CENTER"
+               onMouseClicked="#productReportOnAction"
+               prefWidth="150.0" prefHeight="40.0"
+               style="-fx-background-color: #6F42C1; -fx-background-radius: 8; -fx-cursor: hand;"
+               text="Product Report" textFill="WHITE"/>
+
+        <Label alignment="CENTER"
+               onMouseClicked="#customerReportOnAction"
+               prefWidth="150.0" prefHeight="40.0"
+               style="-fx-background-color: #D97706; -fx-background-radius: 8; -fx-cursor: hand;"
+               text="Customer Report" textFill="WHITE"/>
+
+        <Label alignment="CENTER"
+               onMouseClicked="#purchaseReportOnAction"
+               prefWidth="150.0" prefHeight="40.0"
+               style="-fx-background-color: #DC3545; -fx-background-radius: 8; -fx-cursor: hand;"
+               text="Purchase Report" textFill="WHITE"/>
+
+    </children>
+</FlowPane>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

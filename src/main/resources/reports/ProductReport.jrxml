@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ProductReport" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="782" leftMargin="30" rightMargin="30" topMargin="25" bottomMargin="25" uuid="11111111-1111-4111-8111-111111111111">
+  <property name="com.jaspersoft.studio.data.defaultdataadapter" value=""/>
+  <queryString language="SQL"><![CDATA[SELECT p.product_id, p.product_name, COALESCE(c.category_name, '') AS category_name,
+       p.brand, p.model, p.warranty_period
+FROM Product p
+LEFT JOIN Category c ON c.category_id = p.category_id
+ORDER BY p.product_name]]></queryString>
+  <field name="product_id" class="java.lang.Integer"/>
+  <field name="product_name" class="java.lang.String"/>
+  <field name="category_name" class="java.lang.String"/>
+  <field name="brand" class="java.lang.String"/>
+  <field name="model" class="java.lang.String"/>
+  <field name="warranty_period" class="java.lang.String"/>
+  <title><band height="48">
+    <staticText><reportElement x="0" y="0" width="782" height="28"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="19" isBold="true"/></textElement><text><![CDATA[DM MOBILE PHONE ARCADE & DISTRIBUTOR]]></text></staticText>
+    <staticText><reportElement x="0" y="29" width="782" height="18"/><textElement textAlignment="Center"><font size="13" isBold="true"/></textElement><text><![CDATA[PRODUCT REPORT]]></text></staticText>
+  </band></title>
+  <columnHeader><band height="27">
+    <staticText><reportElement mode="Opaque" x="0" y="0" width="65" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Product Id]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="65" y="0" width="190" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Product Name]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="255" y="0" width="140" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Category Name]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="395" y="0" width="110" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Brand]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="505" y="0" width="110" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Model]]></text></staticText>
+    <staticText><reportElement mode="Opaque" x="615" y="0" width="167" height="27" backcolor="#DCE6F1"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement><text><![CDATA[Warranty Period]]></text></staticText>
+  </band></columnHeader>
+  <detail><band height="24">
+    <textField isStretchWithOverflow="true"><reportElement x="0" y="0" width="65" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{product_id} == null ? "" : String.valueOf($F{product_id})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="65" y="0" width="190" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{product_name} == null ? "" : String.valueOf($F{product_name})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="255" y="0" width="140" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{category_name} == null ? "" : String.valueOf($F{category_name})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="395" y="0" width="110" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{brand} == null ? "" : String.valueOf($F{brand})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="505" y="0" width="110" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{model} == null ? "" : String.valueOf($F{model})]]></textFieldExpression></textField>
+    <textField isStretchWithOverflow="true"><reportElement x="615" y="0" width="167" height="24"/><box><pen lineWidth="0.35"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{warranty_period} == null ? "" : String.valueOf($F{warranty_period})]]></textFieldExpression></textField>
+  </band></detail>
+  <pageFooter><band height="20"><textField><reportElement x="650" y="0" width="132" height="18"/><textElement textAlignment="Right"><font size="8"/></textElement><textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression></textField></band></pageFooter>
+</jasperReport>
